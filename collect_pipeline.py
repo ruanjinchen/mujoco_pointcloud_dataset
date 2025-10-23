@@ -393,7 +393,7 @@ python collect_pipeline.py collect \
   --sampling continuous \
   --seed 42 --start_index 1 \
   --depth_max 3.0 \
-  --workers 4 --backend osmesa --resume
+  --workers 4 --backend auto --resume
   
 python collect_pipeline.py make-h5 \
   --pc_dir "F:/Dataset/Mujoco/so_arm100/pointcloud" \
