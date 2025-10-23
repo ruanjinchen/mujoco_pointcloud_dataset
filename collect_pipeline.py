@@ -262,7 +262,7 @@ if __name__ == "__main__":
     main()
 '''
 阶段1:采集数据
-python tdcr_pipeline.py collect \
+python collect_pipeline.py collect \
   --xml tdcr.xml \
   --nsample 50000 \
   --out_pcd_dir "../3m/pointcloud" \
@@ -277,7 +277,7 @@ python tdcr_pipeline.py collect \
   --relax_max_steps 10000
 
 阶段2:制作 H5（新增 motor_dir）
-python tdcr_pipeline.py make-h5 \
+python collect_pipeline.py make-h5 \
   --pc_dir "../3m/pointcloud" \
   --motor_dir "../3m/motor" \
   --out_root ../ \
@@ -286,14 +286,14 @@ python tdcr_pipeline.py make-h5 \
   --val_frac 0.05 --test_frac 0.05
 
 阶段3:补写归一化
-python tdcr_pipeline.py add-norm \
+python collect_pipeline.py add-norm \
   --root ../3m --mode global --scope all \
   --anchor centroid \
   --dtype float32 --overwrite --dump_global
 
 
 原点不变（只缩放不平移
-python tdcr_pipeline.py add-norm \
+python collect_pipeline.py add-norm \
   --root ../ --mode global --scope all \
   --anchor origin \
   --dtype float32 --overwrite --dump_global \
@@ -302,7 +302,7 @@ python tdcr_pipeline.py add-norm \
 
 # 人形/狗/机械臂等任意官方 XML，6 个相机在 XML 的 <worldbody> 中自己写好
 [UR5E]
-python tdcr_pipeline.py collect \
+python collect_pipeline.py collect \
   --xml ur5e/ur5e.xml \
   --nsample 3000 \
   --out_pcd_dir F:/Dataset/Mujoco/ur5e/pointcloud \
@@ -313,7 +313,7 @@ python tdcr_pipeline.py collect \
   --depth_max 3.0 \
   --workers 4 --backend auto --resume
 
-python tdcr_pipeline.py make-h5 \
+python collect_pipeline.py make-h5 \
   --pc_dir "F:/Dataset/Mujoco/ur5e/pointcloud" \
   --motor_dir "F:/Dataset/Mujoco/ur5e/motor" \
   --out_root F:/Dataset/Mujoco/ur5e/H5 \
@@ -321,7 +321,7 @@ python tdcr_pipeline.py make-h5 \
   --workers 32 --dtype float32 \
   --val_frac 0.05 --test_frac 0.05
 
-python tdcr_pipeline.py add-norm \
+python collect_pipeline.py add-norm \
   --root F:/Dataset/Mujoco/ur5e/H5 --mode global --scope all \
   --anchor origin \
   --dtype float32 --overwrite --dump_global \
@@ -329,7 +329,7 @@ python tdcr_pipeline.py add-norm \
   
   
   
-python tdcr_pipeline.py collect \
+python collect_pipeline.py collect \
   --xml franka_fr3/fr3.xml \
   --nsample 3000 \
   --out_pcd_dir F:/Dataset/Mujoco/franka_fr3/pointcloud \
@@ -340,7 +340,7 @@ python tdcr_pipeline.py collect \
   --depth_max 3.0 \
   --workers 4 --backend auto --resume
   
-python tdcr_pipeline.py make-h5 \
+python collect_pipeline.py make-h5 \
   --pc_dir "F:/Dataset/Mujoco/franka_fr3/pointcloud" \
   --motor_dir "F:/Dataset/Mujoco/franka_fr3/motor" \
   --out_root F:/Dataset/Mujoco/franka_fr3/H5 \
@@ -348,7 +348,7 @@ python tdcr_pipeline.py make-h5 \
   --workers 32 --dtype float32 \
   --val_frac 0.05 --test_frac 0.05
   
-python tdcr_pipeline.py add-norm \
+python collect_pipeline.py add-norm \
   --root F:/Dataset/Mujoco/franka_fr3/H5 --mode global --scope all \
   --anchor origin \
   --dtype float32 --overwrite --dump_global \
@@ -356,7 +356,7 @@ python tdcr_pipeline.py add-norm \
   
   
   
-python tdcr_pipeline.py collect \
+python collect_pipeline.py collect \
   --xml ufactory_xarm7/xarm7.xml \
   --nsample 3000 \
   --out_pcd_dir F:/Dataset/Mujoco/xarm7/pointcloud \
@@ -367,7 +367,7 @@ python tdcr_pipeline.py collect \
   --depth_max 3.0 \
   --workers 4 --backend auto --resume
   
-python tdcr_pipeline.py make-h5 \
+python collect_pipeline.py make-h5 \
   --pc_dir "F:/Dataset/Mujoco/xarm7/pointcloud" \
   --motor_dir "F:/Dataset/Mujoco/xarm7/motor" \
   --out_root F:/Dataset/Mujoco/xarm7/H5 \
@@ -375,7 +375,7 @@ python tdcr_pipeline.py make-h5 \
   --workers 32 --dtype float32 \
   --val_frac 0.05 --test_frac 0.05
   
-python tdcr_pipeline.py add-norm \
+python collect_pipeline.py add-norm \
   --root F:/Dataset/Mujoco/xarm7/H5 --mode global --scope all \
   --anchor origin \
   --dtype float32 --overwrite --dump_global \
@@ -384,7 +384,7 @@ python tdcr_pipeline.py add-norm \
   
   
 
-python tdcr_pipeline.py collect \
+python collect_pipeline.py collect \
   --xml robot_model/trs_so_arm100/so_arm100.xml \
   --nsample 3000 \
   --out_pcd_dir data/so_arm100/pointcloud \
@@ -393,9 +393,9 @@ python tdcr_pipeline.py collect \
   --sampling continuous \
   --seed 42 --start_index 1 \
   --depth_max 3.0 \
-  --workers 4 --backend auto --resume
+  --workers 4 --backend osmesa --resume
   
-python tdcr_pipeline.py make-h5 \
+python collect_pipeline.py make-h5 \
   --pc_dir "F:/Dataset/Mujoco/so_arm100/pointcloud" \
   --motor_dir "F:/Dataset/Mujoco/so_arm100/motor" \
   --out_root F:/Dataset/Mujoco/so_arm100/H5 \
@@ -403,7 +403,7 @@ python tdcr_pipeline.py make-h5 \
   --workers 32 --dtype float32 \
   --val_frac 0.05 --test_frac 0.05
   
-python tdcr_pipeline.py add-norm \
+python collect_pipeline.py add-norm \
   --root F:/Dataset/Mujoco/so_arm100/H5 --mode global --scope all \
   --anchor origin \
   --dtype float32 --overwrite --dump_global \
